@@ -1,0 +1,50 @@
+import { LEGAL_ANSWERS } from "../../assets/wordle-lists/legal-answers.js";
+
+const FULL_ANSWER_COUNT = LEGAL_ANSWERS.length;
+const topStatsLastGuess = document.querySelector('#bits-word');
+const topStatsRoundCounter = document.querySelector('#bits-turn');
+const topStatsActualBits = document.querySelector('#bit-actual');
+const topStatsExpectedBits = document.querySelector('#bit-expected');
+const topStatsRemainingCount = document.querySelector('#remaining-count');
+
+
+const updateLastGuess = (guess) => {
+    topStatsLastGuess.innerHTML = guess.toLowerCase();
+}
+
+const updateRound = (round) => {
+    topStatsRoundCounter.innerHTML = `0${round}`;
+}
+
+const updateLastGuessActualBits = (bitValue) => {
+    topStatsActualBits.innerHTML = bitValue.toFixed(2);
+}
+
+const updateLastGuessExpectedBits = (bitValue) => {
+    topStatsExpectedBits.innerHTML = bitValue.toFixed(2);
+}
+
+// Expects a list, but has protection
+const updateRemainingAnswerOptions = (remainingwords) => {
+    let value;
+    if (Array.isArray(remainingwords)) {
+        value = remainingwords.length
+    } else { value = +remainingwords || 0; }
+    topStatsRemainingCount.innerHTML = value.toLocaleString();
+
+}
+
+// Passed with no params will default it to standard
+export function setTopStats( { 
+    guess = 'xxxxx', 
+    roundNum = 0, 
+    actualBit = 0.00, 
+    expectedBit = 0.00, 
+    remainingWords = FULL_ANSWER_COUNT
+    } = {}) {
+    updateLastGuess(guess);
+    updateRound(roundNum);
+    updateLastGuessActualBits(actualBit);
+    updateLastGuessExpectedBits(expectedBit);
+    updateRemainingAnswerOptions(remainingWords)
+}

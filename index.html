@@ -2,30 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Salet</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="./js/main.js"></script>
+
 </head>
 <body>
     <div id="grid-bg" aria-hidden="true"></div>
     <div class="app">
         <header class="top">
             <h1>Salet</h1>
-            <button id="instructions" aria-label="Instructions">?</button>
+            <button id="instructions">?</button>
         </header>
         <button class="stat-strip">
             <div id="bits-info">
-                <div id="bits-info__chips">guess 01 ⋅ crane</div>
+                <div id="bits-info__chips">guess <span id="bits-turn">00</span> ⋅ <span id="bits-word">.</span></div>
                 <div id="bits-info__bit-number">
-                    <span id="bit-current">2.00</span>
+                    <span id="bit-actual">.</span>
                     /
-                    <span><span id="bit-total">2.00</span> bits</span>
+                    <span><span id="bit-expected">.</span> bits</span>
                 </div>
             </div>
             <div id="remaining-info">
                 <div id="remaining__chip">left</div>
                 <div class="remaining__row">
-                    <div id="remaining-count">8</div>
+                    <div id="remaining-count"></div>
                     <svg class="remaining__chevron" viewBox="0 0 24 24" aria-hidden="true">
                         <polyline points="6 15 12 9 18 15" />
                     </svg>
@@ -78,13 +80,13 @@
         </main>
         <div id="keyboard">
             <div class="keyboard-row">
-                <button class="keyboard__key" data-key="q">q</button>
+                <button class="keyboard__key" data-state="unused" data-key="q">q</button>
                 <button class="keyboard__key" data-key="w">w</button>
-                <button class="keyboard__key" data-key="e">e</button>
+                <button class="keyboard__key" data-state="green" data-key="e">e</button>
                 <button class="keyboard__key" data-key="r">r</button>
-                <button class="keyboard__key" data-key="t">t</button>
+                <button class="keyboard__key" data-state="yellow" data-key="t">t</button>
                 <button class="keyboard__key" data-key="y">y</button>
-                <button class="keyboard__key" data-key="u">u</button>
+                <button class="keyboard__key" data-state="absent" data-key="u">u</button>
                 <button class="keyboard__key" data-key="i">i</button>
                 <button class="keyboard__key" data-key="o">o</button>
                 <button class="keyboard__key" data-key="p">p</button>
@@ -117,169 +119,37 @@
             </div>
 
         </div>
-        <aside id="guess-log" class="guess-log is-open">
+        <aside id="guess-log" class="guess-log">
             <div class="guess-log__upper">
                 <div class="upper-chip">
-                    guess log ⋅ 2 of 6
+                    guess log ⋅ <span id="turn-number">2</span> of 6
                 </div>
-                <button class="upper-close" aria-label="Close guess log">
+                <button class="upper-close">
                     <svg class="upper-close__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                         <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </div>
-            <div class="game-stats">
-                
-                <div class="turn-data">
-                    <div class="turn-data__upper">
-                        <div class="upper-data">
-                            <span class="upper-data__round">01</span>
-                            <span class="upper-data__word">salet</span>
-                        </div>
-                        <div class="upper-luck" data-luckiness="1">LUCKY +2.35</div>
-                    </div>
-                    <dl class="turn-data__stats">
-                        <div>
-                            <dt>Expected</dt>
-                            <dd>5.83 bits</dd>
-                        </div>
-                        <div>
-                            <dt>Actual</dt>
-                            <dd>8.18 bits</dd>
-                        </div>
-                        <div>
-                            <dt>pool</dt>
-                            <dd>2,315 → 8</dd>
-                        </div>
-                        <div>
-                            <dt>Best Opener</dt>
-                            <dd>SOARE ⋅ 5.89</dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="turn-data">
-                    <div class="turn-data__upper">
-                        <div class="upper-data">
-                            <span class="upper-data__round">01</span>
-                            <span class="upper-data__word">salet</span>
-                        </div>
-                        <div class="upper-luck" data-luckiness="1">LUCKY +2.35</div>
-                    </div>
-                    <dl class="turn-data__stats">
-                        <div>
-                            <dt>Expected</dt>
-                            <dd>5.83 bits</dd>
-                        </div>
-                        <div>
-                            <dt>Actual</dt>
-                            <dd>8.18 bits</dd>
-                        </div>
-                        <div>
-                            <dt>pool</dt>
-                            <dd>2,315 → 8</dd>
-                        </div>
-                        <div>
-                            <dt>Best Opener</dt>
-                            <dd>SOARE ⋅ 5.89</dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="turn-data">
-                    <div class="turn-data__upper">
-                        <div class="upper-data">
-                            <span class="upper-data__round">01</span>
-                            <span class="upper-data__word">salet</span>
-                        </div>
-                        <div class="upper-luck" data-luckiness="1">LUCKY +2.35</div>
-                    </div>
-                    <dl class="turn-data__stats">
-                        <div>
-                            <dt>Expected</dt>
-                            <dd>5.83 bits</dd>
-                        </div>
-                        <div>
-                            <dt>Actual</dt>
-                            <dd>8.18 bits</dd>
-                        </div>
-                        <div>
-                            <dt>pool</dt>
-                            <dd>2,315 → 8</dd>
-                        </div>
-                        <div>
-                            <dt>Best Opener</dt>
-                            <dd>SOARE ⋅ 5.89</dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="turn-data">
-                    <div class="turn-data__upper">
-                        <div class="upper-data">
-                            <span class="upper-data__round">01</span>
-                            <span class="upper-data__word">salet</span>
-                        </div>
-                        <div class="upper-luck" data-luckiness="1">LUCKY +2.35</div>
-                    </div>
-                    <dl class="turn-data__stats">
-                        <div>
-                            <dt>Expected</dt>
-                            <dd>5.83 bits</dd>
-                        </div>
-                        <div>
-                            <dt>Actual</dt>
-                            <dd>8.18 bits</dd>
-                        </div>
-                        <div>
-                            <dt>pool</dt>
-                            <dd>2,315 → 8</dd>
-                        </div>
-                        <div>
-                            <dt>Best Opener</dt>
-                            <dd>SOARE ⋅ 5.89</dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="turn-data">
-                    <div class="turn-data__upper">
-                        <div class="upper-data">
-                            <span class="upper-data__round">01</span>
-                            <span class="upper-data__word">salet</span>
-                        </div>
-                        <div class="upper-luck" data-luckiness="1">LUCKY +2.35</div>
-                    </div>
-                    <dl class="turn-data__stats">
-                        <div>
-                            <dt>Expected</dt>
-                            <dd>5.83 bits</dd>
-                        </div>
-                        <div>
-                            <dt>Actual</dt>
-                            <dd>8.18 bits</dd>
-                        </div>
-                        <div>
-                            <dt>pool</dt>
-                            <dd>2,315 → 8</dd>
-                        </div>
-                        <div>
-                            <dt>Best Opener</dt>
-                            <dd>SOARE ⋅ 5.89</dd>
-                        </div>
-                    </dl>
-                </div>
+            <section id="game-stats" class="game-stats" data-active="true"></section>
 
+            <section id="panel-guesses" data-active="false">
+                <ul></ul>
+            </section>
 
+            <section id="panel-answers" data-active="false">
+                <ul></ul>
+            </section>
 
-            </div>
             <div class="button-container">
-                <button class="button-alt">Guess Stats</button>
-                <button class="button-std">Remaining Guesses</button>
-                <button class="button-std">Remaining Answers</button>
+                <button data-selected="true">Guess Stats</button>
+                <button data-selected="false">Remaining Guesses</button>
+                <button data-selected="false">Remaining Answers</button>
             </div>
         </aside>
-        <footer class="title-block" hidden>…</footer>
     </div>
+    <script>
 
 
-
-
+    </script>
 </body>
 </html>
