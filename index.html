@@ -35,58 +35,58 @@
             </div>
         </button>
         <main id="game-board">
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
-        <div class="game-board__row">
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-            <div class="game-board__tile"></div>
-        </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
+            <div class="game-board__row">
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+                <div class="game-board__tile"></div>
+            </div>
         </main>
         <div id="keyboard">
             <div class="keyboard-row">
-                <button class="keyboard__key" data-state="unused" data-key="q">q</button>
+                <button class="keyboard__key" data-key="q">q</button>
                 <button class="keyboard__key" data-key="w">w</button>
-                <button class="keyboard__key" data-state="green" data-key="e">e</button>
+                <button class="keyboard__key" data-key="e">e</button>
                 <button class="keyboard__key" data-key="r">r</button>
-                <button class="keyboard__key" data-state="yellow" data-key="t">t</button>
+                <button class="keyboard__key" data-key="t">t</button>
                 <button class="keyboard__key" data-key="y">y</button>
-                <button class="keyboard__key" data-state="absent" data-key="u">u</button>
+                <button class="keyboard__key" data-key="u">u</button>
                 <button class="keyboard__key" data-key="i">i</button>
                 <button class="keyboard__key" data-key="o">o</button>
                 <button class="keyboard__key" data-key="p">p</button>
@@ -106,7 +106,7 @@
                 <div class="keyboard__spacer"></div>
             </div>
             <div class="keyboard-row">
-                <button class="keyboard__key" id="enter-button">enter</button>
+                <button class="keyboard__key" id="enter-button" data-key="enter">enter</button>
                 <button class="keyboard__key" data-key="z">z</button>
                 <button class="keyboard__key" data-key="x">x</button>
                 <button class="keyboard__key" data-key="c">c</button>
@@ -114,7 +114,7 @@
                 <button class="keyboard__key" data-key="b">b</button>
                 <button class="keyboard__key" data-key="n">n</button>
                 <button class="keyboard__key" data-key="m">m</button>
-                <button class="keyboard__key" id="delete-button">delete</button>
+                <button class="keyboard__key" id="delete-button" data-key="backspace">delete</button>
 
             </div>
 
@@ -122,7 +122,7 @@
         <aside id="guess-log" class="guess-log">
             <div class="guess-log__upper">
                 <div class="upper-chip">
-                    guess log ⋅ <span id="turn-number">2</span> of 6
+                    guess log ⋅ <span id="turn-number">0</span> of 6
                 </div>
                 <button class="upper-close">
                     <svg class="upper-close__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
@@ -133,7 +133,8 @@
             <section id="game-stats" class="game-stats" data-active="true"></section>
 
             <section id="panel-guesses" data-active="false">
-                <ul></ul>
+                <p class="best-guess__legend">top 100 by expected bits</p>
+                <ol></ol>
             </section>
 
             <section id="panel-answers" data-active="false">
@@ -142,7 +143,7 @@
 
             <div class="button-container">
                 <button data-selected="true">Guess Stats</button>
-                <button data-selected="false">Remaining Guesses</button>
+                <button data-selected="false">Best Guesses</button>
                 <button data-selected="false">Remaining Answers</button>
             </div>
         </aside>

@@ -413,7 +413,7 @@ header {
 
     container-type: size;
     --tile: min(
-        72px, 
+        76px, 
         (100cqh - 45px) / 6,    /* 6 rows minus 5*5px gaps and 2*10px padding */
         (100cqw - 40px) / 5     /* 5 columns minus 4*5px gaps and 2*10px padding*/
     );
@@ -428,7 +428,8 @@ header {
     }
         .game-board__row {
             grid-template-columns: repeat(5, var(--tile));
-            
+            perspective: 400px;
+
             display: grid;
             grid-gap: 5px;
         }
@@ -437,7 +438,7 @@ header {
                 display: inline-flex;
                 justify-content: center;
                 align-items: center;
-                font-size: 2rem;
+                font-size: calc(var(--tile) * 0.65);
                 line-height: 1;
                 vertical-align: middle;
 
@@ -449,9 +450,36 @@ header {
                 -moz-user-select: none;
                 user-select: none;
             }
+                .game-board__tile[data-animation="flip-in"]  { 
+                    animation: tile-flip-in  250ms ease-in forwards; 
+                }
+                .game-board__tile[data-animation="flip-out"] { 
+                    animation: tile-flip-out 250ms ease-out; 
+                }
+                    @keyframes tile-flip-in  { 
+                        from { transform: rotateX(0); }      
+                        to { transform: rotateX(-90deg); } 
+                    }
+                    @keyframes tile-flip-out { 
+                        from { transform: rotateX(-90deg); } 
+                        to { transform: rotateX(0); } 
+                    }
             .game-board__tile[data-state="filled"] {
                 border-style: solid;
                 border-color: var(--ink);
+            }
+            .game-board__tile[data-state="green"] {
+                border: var(--line-thick) solid var(--ink);
+                background-color: var(--salet-green);
+            }
+            .game-board__tile[data-state="yellow"] {
+                border: var(--line-thick) solid var(--ink);
+                background-color: var(--salet-yellow);
+            }
+            .game-board__tile[data-state="absent"] {
+                border: var(--line-thin) dashed var(--ink-placeholder);
+                background-color: var(--paper-deep);
+                color: var(--ink-placeholder);
             }
         .game-board__row.shake {
             animation: row-shake .3s ease-in-out;
@@ -696,7 +724,6 @@ header {
 
 }
 
-#panel-guesses ul,
 #panel-answers ul {
     list-style: none;
         margin: 0;
@@ -705,10 +732,68 @@ header {
     grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
     justify-items: center;
 }
-#panel-guesses li.eliminated, 
 #panel-answers li.eliminated {
     color: var(--ink-eliminated);
+    order: 1;
 }
+
+#panel-guesses ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+    .best-guess__legend {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06rem;
+        color: var(--ink-muted);
+    }
+    .best-guess__dot {
+        display: inline-block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--salet-green);
+        vertical-align: middle;
+    }
+    .best-guess {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr auto;
+        align-items: baseline;
+        gap: var(--space-1);
+        padding: 0.375rem 0;
+        border-bottom: var(--line-thin) solid var(--ink-eliminated);
+        font-family: var(--font-mono);
+    }
+        .best-guess__rank {
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+        }
+        .best-guess__word {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12rem;
+            color: var(--ink);
+        }
+        .best-guess[data-possible="true"] .best-guess__word::after {
+            content: "";
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            margin-left: 0.5rem;
+            border-radius: 50%;
+            background: var(--salet-green);
+            vertical-align: middle;
+        }
+        .best-guess__bits {
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+        }
+
 
 
 

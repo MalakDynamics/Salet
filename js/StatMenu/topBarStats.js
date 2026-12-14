@@ -24,7 +24,7 @@ const updateLastGuessExpectedBits = (bitValue) => {
     topStatsExpectedBits.innerHTML = bitValue.toFixed(2);
 }
 
-// Expects a list, but has protection
+// Expects a list, but has protection cuz hahaha i am so deep in the thick of it
 const updateRemainingAnswerOptions = (remainingwords) => {
     let value;
     if (Array.isArray(remainingwords)) {

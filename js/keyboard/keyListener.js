@@ -1,91 +1,116 @@
-const WORD_LENGTH = 5;
+import { patternFromValue } from '../entropy/bucketValues.js';
+import { setRowLetters, shakeRow, revealRow } from '../game/gameBoard.js';
 
-const rows = document.querySelectorAll('.game-board__row');
+const WORD_LENGTH = 5;
+const STATE_NAMES = ['absent', 'yellow', 'green'];   // pattern digit 0 / 1 / 2
+const RANK = { default: 0, absent: 1, yellow: 2, green: 3 };
 
 let currentRow = 0;
 let currentGuess = '';
-let gameBoardIsLocked = false;
+let isLocked = false;
+let onSubmit;
 
-const getTiles = (rowIndex) => rows[rowIndex].querySelectorAll('.game-board__tile');
+export const lockBoard = () => { isLocked = true; };
+const unlockBoard = () => { isLocked = false; };
+const isLetter = (key) => key.length === 1 && key >= 'a' && key <= 'z';
 
-const updateLettersInTiles = () => {
-    getTiles(currentRow).forEach((tile, i) => {
-        const letter = currentGuess[i] ?? '';
-        tile.textContent = letter;
-        tile.dataset.state = letter ? 'filled' : 'empty';
-    });
-};
-
-// !impotant THIS WORKS BUT ISN'T WIRED UP YET. ADD TO SUBMIT logic
-const shakeRow = () => {
-    const row = rows[currentRow];
-    row.classList.remove('shake');
-    void row.offsetWidth;
-    row.classList.add('shake');
-};
+// ================ TYPING FUNCTIONS ================
 
 const addLetter = (letter) => {
     if (currentGuess.length >= WORD_LENGTH) return;
     currentGuess += letter;
-    updateLettersInTiles();
+    setRowLetters(currentRow, currentGuess);
 };
 
 const deleteLetter = () => {
     if (currentGuess.length === 0) return;
     currentGuess = currentGuess.slice(0, -1);
-    updateLettersInTiles();
+    setRowLetters(currentRow, currentGuess);
 };
+
+// ================ SUBMITTING FUNCTIONS ================
+
+const submitGuess = () => {
+    if (currentGuess.length < WORD_LENGTH) return shakeRow(currentRow);
+
+    const result = onSubmit(currentGuess);
+    if (!result.valid) return shakeRow(currentRow);
+
+    const states = Array.from(patternFromValue(result.entry.pattern), digit => STATE_NAMES[digit]);
+
+    lockBoard();   // ignore typing while the row flips
+    revealRow(currentRow, states, () => finishTurn(result, states));
+};
+
+// Colors the on-screen keys to match the revealed tiles.
+const colorKeyboard = (guess, states) => {
+    states.forEach((state, i) => {
+        const key = document.querySelector(`#keyboard [data-key="${guess[i]}"]`);
+        markKey(key, state);
+    });
+};
+
+// Runs after the flip animation finishes.
+const finishTurn = (result, states) => {
+    colorKeyboard(currentGuess, states);
+
+    if (result.status !== 'playing') return;   // game over: stay locked
+
+    currentRow++;
+    currentGuess = '';
+    unlockBoard();
+};
+
+// ================ INPUT FUNCTIONS ================
 
 // single entry point used by both the physical and on-screen keyboards
 const handleKey = (key) => {
-    if (gameBoardIsLocked) return;
+    if (isLocked) return;
 
-    // !IMPORTANT OMISSION
-    // if (key === 'enter') {....}; still deciding how I want this to go for placing logic
-    else if (key === 'backspace' || key === 'delete') deleteLetter();
-
-    else if ( key.length === 1 &&
-        key.toLowerCase().charCodeAt(0) >= 97 
-        && key.toLowerCase().charCodeAt(0) <= 122) addLetter(key.toLowerCase());
+    if (key === 'enter')          submitGuess();
+    else if (key === 'backspace') deleteLetter();
+    else if (isLetter(key))       addLetter(key);
 };
 
-
 // Will listen for keyboard input
-const physicalKeyListener = () => {
+const listenToPhysicalKeyboard = () => {
     document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;   // leave shortcuts alone
 
-        // leave these keys alone
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-
+        // protect so only letters, enter, backspace get through
         const key = event.key.toLowerCase();
-        if (key === 'enter' || key === 'backspace' ||
-                (key.length === 1 && // needed to keep f12 working :P
-                key.charCodeAt(0) >= 97 &&
-                key.charCodeAt(0) <= 122)
-            ) {
-            event.preventDefault();
-            handleKey(key);
-        }
+        const isGameKey = key === 'enter' || key === 'backspace' || isLetter(key);
+        if (!isGameKey) return;
+
+        event.preventDefault();
+        handleKey(key);
     });
 };
 
 // on-screen keyboard input listener.
-const onScreenKeyListener = () => {
-    const keys = document.querySelectorAll('#keyboard .keyboard__key ');
-    
-    keys.forEach( key => {
-        key.addEventListener('click', () => {
-            if (key.id === 'enter-button') handleKey('enter');
-            if (key.id === 'delete-button') handleKey('delete');
-            else handleKey(key.dataset.key)
-
-        })
-    })
+const listenToOnScreenKeyboard = () => {
+    document.querySelectorAll('#keyboard .keyboard__key').forEach(button => {
+        button.addEventListener('click', () => handleKey(button.dataset.key));
+    });
 };
 
-export const lockBoard = () => { gameBoardIsLocked = true; };
 
-export function initKeyboard() {
-    physicalKeyListener();
-    onScreenKeyListener();
+// ================ HELPER FUNCTIONS ================
+
+function markKey(key, state) {
+    const current = RANK[key.dataset.state] ?? 0;
+    if (RANK[state] > current) key.dataset.state = state;
+}
+
+export const resetKeyboard = () => {
+    document.querySelectorAll('#keyboard .keyboard__key')
+        .forEach(key => { key.dataset.state = 'default'; });
+};
+
+
+
+export function initKeyboard(submitCallback) {
+    onSubmit = submitCallback;
+    listenToPhysicalKeyboard();
+    listenToOnScreenKeyboard();
 }

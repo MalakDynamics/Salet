@@ -1,40 +1,64 @@
-import renderGuessPanel from './StatMenu/wordPanels/guessPanel.js';
-import renderAnswerPanel from './StatMenu/wordPanels/answerPanel.js';
+import { WordPanel } from './StatMenu/wordPanels/wordPanel.js';
+import { BestGuessPanel } from './StatMenu/wordPanels/bestGuessPanel.js';
 import { initStatsController } from './StatMenu/statsController.js';
-import { clearPanel, addTurnData } from './StatMenu/guessLog.js';
+import { clearPanel, addTurnData } from './StatMenu/wordPanels/guessLog.js';
 import { initKeyboard } from './keyboard/keyListener.js';
 import { setTopStats } from './StatMenu/topBarStats.js';
+import { Game } from './game/gameState.js';
+import { rankGuesses } from './entropy/rankerController.js';
+import { LEGAL_ANSWERS } from '../assets/wordle-lists/legal-answers.js';
+import { LEGAL_GUESSES } from '../assets/wordle-lists/legal-guesses.js';
+import { OPENER_RANKING } from '../assets/precomputed/opener-ranking.js';
+
+const game = new Game(LEGAL_ANSWERS, LEGAL_GUESSES);
+
+// set up answer panel
+const answerPanel = new WordPanel(game.answers, '#panel-answers > ul');
 
 
-initStatsController();
-initKeyboard();
+// set up best guess panel, first round loads from precompute for speed
+const bestGuessPanel = new BestGuessPanel('#panel-guesses > ol');
+let ranking = OPENER_RANKING;
+bestGuessPanel.render(ranking);
 
-// ====================== TESTS BELOW =============================================
+// Called by the keyboard on Enter. Process turn and feed results to components
+const onSubmit = (word) => {
+    const result = game.submitGuess(word);
+    if (!result.valid) return result;
 
-// tests for the guess panels and the answer panels to verify they are filtering
-renderGuessPanel(new Set(['crane', 'salet', 'slate', 'trace']));
-renderAnswerPanel(new Set(['crane', 'slate', 'trace']));
+    const entry = result.entry;
+    const bestChoice = ranking[0];
 
-// test data for the guess page to verify they are filling
-const testTurns = [
-    { turn: 1, wordUsed: 'salet', expectedBits: 1.23, actualBits: 5.83, //lucky
-      previousOptionCount: 2309, remainingOptionCount: 8, bestGuess: 'soare', bestGuessBits: 5.89 },
-      
-    { turn: 2, wordUsed: 'crony', expectedBits: 2.50, actualBits: 2.00, //unlucky
-      previousOptionCount: 8, remainingOptionCount: 2, bestGuess: 'chord', bestGuessBits: 2.75 },
-      
-    { turn: 3, wordUsed: 'corny', expectedBits: 1.00, actualBits: 1.00,
-      previousOptionCount: 2, remainingOptionCount: 1, bestGuess: 'corny', bestGuessBits: 1.00 },
-];
+    answerPanel.eliminateWord(entry.eliminatedAnswers);
+
+    setTopStats({
+        guess: entry.word,
+        roundNum: entry.turn,
+        actualBit: entry.actualBits,
+        expectedBit: entry.expectedBits,
+        remainingWords: entry.remainingOptionCount,
+    });
+
+    addTurnData({
+        turn: entry.turn,
+        wordUsed: entry.word,
+        expectedBits: entry.expectedBits,
+        actualBits: entry.actualBits,
+        previousOptionCount: entry.previousOptionCount,
+        remainingOptionCount: entry.remainingOptionCount,
+        bestGuess: bestChoice.word,
+        bestGuessBits: bestChoice.bits,
+    });
+
+    if (result.status === 'playing') {
+        ranking = rankGuesses(game.answerPool);
+        bestGuessPanel.render(ranking);
+    }
+
+    return result;
+};
 
 clearPanel();
-testTurns.forEach(turn => addTurnData(turn));
-
-// topBar Stats test
-setTopStats( {     
-    guess: 'salet', 
-    roundNum: 1, 
-    actualBit: 2.08, 
-    expectedBit: 2.51, 
-    remainingWords: 1337 
-});
+setTopStats();
+initStatsController();
+initKeyboard(onSubmit);

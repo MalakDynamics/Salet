@@ -34,8 +34,8 @@ export function initStatsController() {
 
         guessLog.classList.toggle('is-open');
 
-        isOpen ?    chevron.setAttribute('transform', 'rotate(0)') : 
-                    chevron.setAttribute('transform', 'rotate(180)');
+        isOpen ? chevron.setAttribute('transform', 'rotate(0)') : 
+                 chevron.setAttribute('transform', 'rotate(180)');
         isOpen = !isOpen;
     }
 
