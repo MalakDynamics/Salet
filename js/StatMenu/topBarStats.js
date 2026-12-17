@@ -25,8 +25,15 @@ const updateLastGuessExpectedBits = (bitValue) => {
 }
 
 // Expects a list, but has protection cuz hahaha i am so deep in the thick of it
-const updateRemainingAnswerOptions = (remainingwords) => {
+const updateRemainingAnswerOptions = (remainingwords, status) => {
     let value;
+    if (status === 'won') {
+        topStatsRemainingCount.textContent = 'DONE!';
+        return;
+    } else if (status === 'lost') {
+        topStatsRemainingCount.textContent = '0.0';
+        return;
+    }
     if (Array.isArray(remainingwords)) {
         value = remainingwords.length
     } else { value = +remainingwords || 0; }
@@ -40,11 +47,12 @@ export function setTopStats( {
     roundNum = 0, 
     actualBit = 0.00, 
     expectedBit = 0.00, 
+    status = 'playing',
     remainingWords = FULL_ANSWER_COUNT
     } = {}) {
     updateLastGuess(guess);
     updateRound(roundNum);
     updateLastGuessActualBits(actualBit);
     updateLastGuessExpectedBits(expectedBit);
-    updateRemainingAnswerOptions(remainingWords)
+    updateRemainingAnswerOptions(remainingWords, status)
 }

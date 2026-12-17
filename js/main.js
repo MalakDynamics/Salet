@@ -46,6 +46,7 @@ const onSubmit = (word) => {
     setTopStats({
         guess: entry.word,
         roundNum: entry.turn,
+        status: result.status,
         actualBit: entry.actualBits,
         expectedBit: entry.expectedBits,
         remainingWords: entry.remainingOptionCount,
