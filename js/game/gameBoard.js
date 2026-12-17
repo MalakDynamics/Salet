@@ -17,6 +17,17 @@ export function setRowLetters(rowIndex, guess) {
     });
 }
 
+export function resetRows() {
+    rows.forEach(row => {
+        row.classList.remove('shake');
+        row.querySelectorAll('.game-board__tile').forEach(tile => {
+            tile.textContent = '';
+            tile.dataset.state = 'empty';
+        });
+    });
+}
+
+
 export function shakeRow(rowIndex) {
     const row = rows[rowIndex];
     row.classList.remove('shake');

@@ -350,8 +350,9 @@ header {
     #bits-info {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         gap: 0.25rem;
-        padding: var(--space-1) var(--space-1) var(--space-2) 0;
+        padding: var(--space-1) var(--space-1) var(--space-1) 0;
     }
         #bits-info__chips,
         #remaining__chip {
@@ -398,13 +399,15 @@ header {
             stroke-linejoin: round;
         }
     #remaining-info {
-        flex: 0 0 132px;
         display: flex;
         flex-direction: column;
         justify-content: center;
         gap: 0.25rem;
+        padding: var(--space-1) var(--space-1) var(--space-1) var(--space-1);
+
+        flex: 0 0 132px;
+        display: flex;
         border-left: var(--line-thin) solid var(--ink);
-        padding: var(--space-1) var(--space-1) var(--space-2) var(--space-1);
     }
 
 
@@ -794,12 +797,76 @@ header {
             color: var(--ink-muted);
         }
 
+dialog[open] {
+    background-color: var(--paper-deep);
+    color: var(--ink);
+    border: var(--line-thick) solid var(--ink);
+    padding: 0;     
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem
+}
 
+dialog h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 100%;
+    text-align: center;
+}
 
+.modal-view:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
 
+.seed-inputs {
+    display: flex;
+    gap: 12px;
+}
+    .seed-input {
+        width: 3rem;
+        padding: 0;
+        border: none;
+        border-bottom: var(--line-thick) solid var(--ink);   
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 2.5rem;
+        font-weight: 600;
+        text-align: center;
+        text-transform: uppercase;
+    }
+    .seed-input:focus {
+        outline: none;
+    }
+.seed-error {
+    min-height: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--highlight);
+}
 
+.game-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 300px;
+}
+.game-selector button {
+    font-size: 2rem;
+}
 
+.modal-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
 
 
 
@@ -897,4 +964,109 @@ header {
     
     background: var(--ink);
     color: var(--paper-deep)
+ }
+.header-buttons__fullscreen {
+    display: none;
+}
+
+.board-card {
+    display: contents;
+}
+
+
+
+ @media (min-width: 1024px) {
+    .app {
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 40px;
+        column-gap: 40px;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas:
+        "header header"
+        "card   log";
+    }
+    header.top { 
+        grid-area: header; 
+        margin-bottom: 40px;
+    }
+    .board-card { 
+        grid-area: card; 
+    }
+    #guess-log { 
+        grid-area: log;
+    }
+
+    .board-card {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        min-height: 0;
+        border: var(--line-thick) solid var(--ink);
+        background-color: var(--paper);
+    }
+    .board-card .stat-strip {
+        cursor: default;
+    }
+    .board-card .remaining__chevron {
+        display: none; 
+    }
+    .board-card #game-board {
+        padding-top: var(--space-4);
+    }
+    .board-card #keyboard {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: var(--space-2) var(--space-2) var(--space-4);
+        background-color: transparent;
+        border-top: none;
+    }
+    .board-card .keyboard__key {
+        height: 52px;
+    }
+
+    .guess-log {
+        position: static;
+        transform: none;
+        visibility: visible;
+        transition: none;
+        min-height: 0;
+        overflow: hidden;
+        border: var(--line-thick) solid var(--ink);
+    }
+    .guess-log::before,
+    .upper-close {
+        display: none;
+    }
+    .guess-log__upper {
+        padding: 12px var(--space-2);
+    }
+
+    header {
+        padding: 20px;
+        border: var(--line-thick) solid var(--ink);
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+    #instructions {
+        display: none;
+    }
+    .header-buttons__fullscreen {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 10px;
+    }
+    .header-buttons__fullscreen button {
+        height: 2.75rem;
+
+    }
+
+
+
+
+
  }

@@ -111,7 +111,7 @@ export const LEGAL_ANSWERS = [
     "kebab", "khaki", "kinky", "kiosk", "kitty", "knack", "knave", "knead", "kneed", "kneel",
     "knelt", "knife", "knock", "knoll", "known", "koala", "krill", "label", "labor", "laden",
     "ladle", "lager", "lance", "lanky", "lapel", "lapse", "large", "larva", "lasso", "latch",
-    "later", "lathe", "latte", "laugh", "layer", "leach", "leafy", "leaky", "leant", "leapt",
+    "later", "lathe", "latte", "laugh", "layer", "layup", "leach", "leafy", "leaky", "leant", "leapt",
     "learn", "lease", "leash", "least", "leave", "ledge", "leech", "leery", "lefty", "legal",
     "leggy", "lemon", "lemur", "leper", "level", "lever", "libel", "liege", "light", "liken",
     "lilac", "limbo", "limit", "linen", "liner", "lingo", "lipid", "lithe", "liver", "livid",

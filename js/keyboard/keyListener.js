@@ -1,5 +1,5 @@
 import { patternFromValue } from '../entropy/bucketValues.js';
-import { setRowLetters, shakeRow, revealRow } from '../game/gameBoard.js';
+import { resetRows, setRowLetters, shakeRow, revealRow } from '../game/gameBoard.js';
 
 const WORD_LENGTH = 5;
 const STATE_NAMES = ['absent', 'yellow', 'green'];   // pattern digit 0 / 1 / 2
@@ -76,6 +76,7 @@ const handleKey = (key) => {
 const listenToPhysicalKeyboard = () => {
     document.addEventListener('keydown', (event) => {
         if (event.ctrlKey || event.metaKey || event.altKey) return;   // leave shortcuts alone
+        if (document.querySelector('dialog[open]')) return;          // let the modal have the keys
 
         // protect so only letters, enter, backspace get through
         const key = event.key.toLowerCase();
@@ -107,7 +108,13 @@ export const resetKeyboard = () => {
         .forEach(key => { key.dataset.state = 'default'; });
 };
 
-
+export const resetKeyboardInput = () => {
+    currentRow = 0;
+    currentGuess = '';
+    unlockBoard();
+    resetKeyboard();
+    resetRows();
+};
 
 export function initKeyboard(submitCallback) {
     onSubmit = submitCallback;
