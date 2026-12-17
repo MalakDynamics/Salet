@@ -30,7 +30,7 @@ After each guess, Salet shows:
  
 HTML, CSS and JavaScript. The entropy scoring builds on a Wordle solver I previously wrote as a C++ command-line program; this project brings that logic to the browser as an interactive game.
  
-## Credits
+## Credits 
  
 - Strategy based on 3Blue1Brown's video [Solving Wordle using information theory](https://www.youtube.com/watch?v=v68zYyaEmEA)
  
