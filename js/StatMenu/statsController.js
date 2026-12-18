@@ -22,23 +22,26 @@ const bottomTabListener = () => {
     })
 }
 
+// ================ GUESS LOG DRAWER ================
+
+const closeButtonX = document.querySelector('.upper-close');
+const statsButton = document.querySelector('.stat-strip');
+const guessLog = document.querySelector('#guess-log');
+const chevron = document.querySelector('.remaining__chevron');
+let isOpen = false;
+
+const toggleGuessLog = () => {
+    guessLog.classList.toggle('is-open');
+    isOpen ? chevron.setAttribute('transform', 'rotate(0)') :
+             chevron.setAttribute('transform', 'rotate(180)');
+    isOpen = !isOpen;
+};
+
+export const closeGuessLog = () => {
+    if (isOpen) toggleGuessLog();
+};
+
 export function initStatsController() {
-    const closeButtonX = document.querySelector('.upper-close');
-    const statsButton = document.querySelector('.stat-strip');
-    const guessLog = document.querySelector('#guess-log');
-    const chevron = document.querySelector('.remaining__chevron');
-
-    let isOpen = false;
-
-    const toggleGuessLog = () => {
-
-        guessLog.classList.toggle('is-open');
-
-        isOpen ? chevron.setAttribute('transform', 'rotate(0)') : 
-                 chevron.setAttribute('transform', 'rotate(180)');
-        isOpen = !isOpen;
-    }
-
     closeButtonX.addEventListener('click', toggleGuessLog);
     statsButton.addEventListener('click', toggleGuessLog);
     showSelectedPanel();

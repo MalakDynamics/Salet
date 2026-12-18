@@ -9,6 +9,7 @@ let currentRow = 0;
 let currentGuess = '';
 let isLocked = false;
 let onSubmit;
+let onRoundEnd = () => {};
 
 export const lockBoard = () => { isLocked = true; };
 const unlockBoard = () => { isLocked = false; };
@@ -54,7 +55,7 @@ const colorKeyboard = (guess, states) => {
 const finishTurn = (result, states) => {
     colorKeyboard(currentGuess, states);
 
-    if (result.status !== 'playing') return;   // game over: stay locked
+    if (result.status !== 'playing') return onRoundEnd(result);   // game over: stay locked
 
     currentRow++;
     currentGuess = '';
@@ -116,8 +117,9 @@ export const resetKeyboardInput = () => {
     resetRows();
 };
 
-export function initKeyboard(submitCallback) {
+export function initKeyboard(submitCallback, roundEndCallback = () => {}) {
     onSubmit = submitCallback;
+    onRoundEnd = roundEndCallback;
     listenToPhysicalKeyboard();
     listenToOnScreenKeyboard();
 }

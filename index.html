@@ -22,7 +22,7 @@
         </header>
         <div class="board-card">
             <button class="stat-strip">
-                <div id="bits-info">
+                <div id="bits-info" data-mode-only="standard">
                     <div id="bits-info__chips">guess <span id="bits-turn">00</span> ⋅ <span id="bits-word">.</span></div>
                     <div id="bits-info__bit-number">
                         <span id="bit-actual">0.00</span>
@@ -30,7 +30,7 @@
                         <span><span id="bit-expected">0.00</span> bits</span>
                     </div>
                 </div>
-                <div id="remaining-info">
+                <div id="remaining-info" data-mode-only="standard">
                     <div id="remaining__chip">left</div>
                     <div class="remaining__row">
                         <div id="remaining-count">0</div>
@@ -38,6 +38,14 @@
                             <polyline points="6 15 12 9 18 15" />
                         </svg>
                     </div>
+                </div>
+                <div id="blitz-time-info" data-mode-only="blitz" hidden>
+                    <div class="blitz-chip">time</div>
+                    <div id="blitz-time" class="blitz-number">60.00</div>
+                </div>
+                <div id="blitz-solved-info" data-mode-only="blitz" hidden>
+                    <div class="blitz-chip">solved</div>
+                    <div id="blitz-solved" class="blitz-number">0</div>
                 </div>
             </button>
             <main id="game-board">
@@ -126,7 +134,7 @@
     
             </div>
         </div>
-        <aside id="guess-log" class="guess-log">
+        <aside id="guess-log" class="guess-log" data-mode-only="standard">
             <div class="guess-log__upper">
                 <div class="upper-chip">
                     guess log ⋅ <span id="turn-number">0</span> of 6

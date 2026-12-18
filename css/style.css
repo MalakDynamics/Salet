@@ -347,7 +347,8 @@ header {
         outline: var(--line-thick) solid var(--highlight);
         outline-offset: calc(var(--line-thick) * -1);
     }
-    #bits-info {
+    #bits-info,
+    #blitz-time-info {
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -355,7 +356,8 @@ header {
         padding: var(--space-1) var(--space-1) var(--space-1) 0;
     }
         #bits-info__chips,
-        #remaining__chip {
+        #remaining__chip,
+        .blitz-chip {
             text-transform: uppercase;
             font-size: 0.75rem;
             line-height: 1rem;
@@ -375,7 +377,8 @@ header {
             font-family: var(--font-mono);
         }
         #bit-actual,
-        #remaining-count {
+        #remaining-count,
+        .blitz-number {
             font-family: var(--font-mono);
             font-size: 1.75rem;
             line-height: 1;
@@ -398,7 +401,8 @@ header {
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-    #remaining-info {
+    #remaining-info,
+    #blitz-solved-info {
         display: flex;
         flex-direction: column;
         justify-content: center;

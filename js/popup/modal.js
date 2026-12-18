@@ -6,7 +6,7 @@ const isLetter = (key) => {
 // onSeed(word) starts a seeded game and returns false if the word isn't a valid answer.
 // noSeed(word) is a poorly named method that will start a standard game with a random value.
 export class GameMenu {
-    constructor(selector, { onSeed, noSeed }) {
+    constructor(selector, { onSeed, noSeed, onBlitz}) {
         this.dialog = document.querySelector(selector);
         this.views = this.dialog.querySelectorAll('.modal-view');
         this.seedForm = this.dialog.querySelector('.seed-form');
@@ -16,13 +16,14 @@ export class GameMenu {
 
         this.onSeed = onSeed;
         this.noSeed = noSeed;
+        this.onBlitz = onBlitz;
 
         document.querySelector('#instructions').addEventListener('click', () => this.open());
         document.querySelector('[data-action="new-game"]').addEventListener('click', () => this.open());
         document.querySelector('#seeded').addEventListener('click', () => this.openSeedView());
         document.querySelector('#standard').addEventListener('click', () => this.startBasicGame());
+        document.querySelector('#blitz').addEventListener('click', () => this.startBlitzGame());
         this.seedForm.addEventListener('submit', (event) => this.submitSeed(event));
-
         // reset on close
         this.dialog.addEventListener('close', () => this.showView('menu'));
 
@@ -85,6 +86,10 @@ export class GameMenu {
 
     startBasicGame() {
         this.noSeed();
+        this.dialog.close();
+    }
+    startBlitzGame() {
+        this.onBlitz();
         this.dialog.close();
     }
 }
