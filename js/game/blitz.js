@@ -1,24 +1,16 @@
-import { encodeWord, getPatternValue } from '../entropy/bucketValues.js';
+import { Round } from './round.js';
 import { Timer } from './timer.js';
 
-const MAX_GUESSES = 6;
-const WIN_PATTERN = 242;                                 
-const BONUS = { 
-    1: 10, 
-    2: 10, 
-    3: 10, 
-    4: 5, 
-    5: 3, 
-    6: 0 };
+// seconds added to the clock for a solve, 
+// by how many guesses it took
+// completely untested so far for game flow balance.
+const BONUS = { 1: 10, 2: 10, 3: 10, 4: 5, 5: 3, 6: 0 };
 
 export class Blitz {
-    constructor(answers, guesses,
-        { 
-            onTick = () => {}, 
-            onEnd = () => {} 
-        } = {}) {
-        this.answers = answers;
-        this.allowed = new Set([...answers, ...guesses]);
+    constructor({ 
+        onTick = () => {}, 
+        onEnd = () => {} 
+    } = {}) {
         this.running = false;
         this.onEnd = onEnd;
 
@@ -28,9 +20,8 @@ export class Blitz {
             onExpire: () => {
                 this.running = false;
                 this.onEnd(this.solved);
-        },
-    });
-
+            },
+        });
 
         this.reset();
     }
@@ -42,42 +33,27 @@ export class Blitz {
     }
 
     nextWord() {
-        this.answer = this.answers[Math.floor(Math.random() * this.answers.length)];
-        this.encodedAnswer = encodeWord(this.answer);
-        this.guessCount = 0;
-        this.status = 'playing';
+        this.round = new Round();
     }
 
     submit(word) {
-        if (!this.running || this.status !== 'playing') {
-            return { valid: false, reason: 'not-running' };
-        }
-        if (!this.allowed.has(word)) {
-            return { valid: false, reason: 'not-a-word' };
-        }
-
-        const pattern = getPatternValue(encodeWord(word), this.encodedAnswer);
-        this.guessCount++;
-
-        if (pattern === WIN_PATTERN) this.status = 'won';
-        else if (this.guessCount === MAX_GUESSES) this.status = 'lost';
-
-        return { valid: true, entry: { word, pattern, turn: this.guessCount }, status: this.status };
+        if (!this.running) return { valid: false, reason: 'not-running' };
+        return this.round.submit(word);
     }
 
-     scoreRound(result) {
-        if (result.status !== 'won') return 0;
+    scoreRound(result) {
+        if (result.status !== 'won') return;
         this.solved++;
-        this.timer.add(BONUS[this.guessCount]);
+        this.timer.add(BONUS[result.turn]);
     }
 
-    start() { 
-        this.running = true; 
+    start() {
+        this.running = true;
         this.timer.start();
     }
 
-    stop() { 
-        this.running = false; 
+    stop() {
+        this.running = false;
         this.timer.stop();
     }
 }

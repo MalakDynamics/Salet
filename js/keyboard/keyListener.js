@@ -37,7 +37,7 @@ const submitGuess = () => {
     const result = onSubmit(currentGuess);
     if (!result.valid) return shakeRow(currentRow);
 
-    const states = Array.from(patternFromValue(result.entry.pattern), digit => STATE_NAMES[digit]);
+    const states = Array.from(patternFromValue(result.pattern), digit => STATE_NAMES[digit]);
 
     lockBoard();   // ignore typing while the row flips
     revealRow(currentRow, states, () => finishTurn(result, states));

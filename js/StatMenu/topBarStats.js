@@ -1,6 +1,6 @@
-import { LEGAL_ANSWERS } from "../../assets/wordle-lists/legal-answers.js";
+import { ANSWERS } from "../game/dictionary.js";
 
-const FULL_ANSWER_COUNT = LEGAL_ANSWERS.length;
+const FULL_ANSWER_COUNT = ANSWERS.length;
 const topStatsLastGuess = document.querySelector('#bits-word');
 const topStatsRoundCounter = document.querySelector('#bits-turn');
 const topStatsActualBits = document.querySelector('#bit-actual');

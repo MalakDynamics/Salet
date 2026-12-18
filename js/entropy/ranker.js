@@ -1,17 +1,18 @@
-import { encodeWord, expectedBitsFor } from './bucketValues.js';
+import { expectedBitsFor } from './bucketValues.js';
+import { ANSWERS, GUESSES, ENCODED_ANSWERS, ENCODED_GUESSES } from '../game/dictionary.js';
 
 const TIE_TOLERANCE = 0.000000001; // floating point tolerance, tie-breaker chooses real word
 const RESULTS_TO_RETURN = 100;
 
 export class Ranker {
-    constructor(answers, guesses) {
-        this.answers = answers;
-        this.guesses = guesses;
+    constructor() {
+        this.answers = ANSWERS;
+        this.guesses = GUESSES;
 
-        this.encodedAnswers = answers.map(encodeWord);
-        this.encodedGuesses = guesses.map(encodeWord);
-        this.guessOrder = guesses.map((_, i) => i);
-        this.bitsByGuess = new Float64Array(guesses.length);
+        this.encodedAnswers = ENCODED_ANSWERS;
+        this.encodedGuesses = ENCODED_GUESSES;
+        this.guessOrder = GUESSES.map((_, i) => i);
+        this.bitsByGuess = new Float64Array(GUESSES.length);
     }
 
     // answerPool is an array of indices into answers still possible
@@ -38,7 +39,8 @@ export class Ranker {
     }
 
 
-    // Most bits first. On a tie, prefer a word that could still be the answer.
+    // Most bits first. On a tie, prefer a legal answer option
+    // that could still be the answer.
     sortGuesses(remainingWords) {
         this.guessOrder.sort((a, b) => {
             const bitsDiff = this.bitsByGuess[b] - this.bitsByGuess[a];

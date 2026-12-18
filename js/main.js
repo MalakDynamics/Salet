@@ -6,14 +6,13 @@ import { initKeyboard, resetKeyboardInput, lockBoard } from './keyboard/keyListe
 import { setTopStats } from './StatMenu/topBarStats.js';
 import { Game } from './game/gameState.js';
 import { rankGuesses } from './entropy/rankerController.js';
-import { LEGAL_ANSWERS } from '../assets/wordle-lists/legal-answers.js';
-import { LEGAL_GUESSES } from '../assets/wordle-lists/legal-guesses.js';
+import { ANSWERS, isAnswer } from './game/dictionary.js';
 import { OPENER_RANKING } from '../assets/precomputed/opener-ranking.js';
 import { GameMenu } from './popup/modal.js';
 import { Blitz } from './game/blitz.js';
 import { resetRows } from './game/gameBoard.js';
 
-let game = new Game(LEGAL_ANSWERS, LEGAL_GUESSES);
+let game = new Game();
 let mode = 'standard';
 const modeElements = document.querySelectorAll('[data-mode-only]');
 const statStrip = document.querySelector('.stat-strip');
@@ -25,7 +24,7 @@ const setMode = (next) => {
     if (next === 'blitz') closeGuessLog();
 };
 
-const blitz = new Blitz(LEGAL_ANSWERS, LEGAL_GUESSES, {
+const blitz = new Blitz({
     onTick: (ms) => {
         document.querySelector('#bit-actual').textContent = (ms / 1000).toFixed(2);
     },
@@ -35,13 +34,13 @@ const blitz = new Blitz(LEGAL_ANSWERS, LEGAL_GUESSES, {
     },
 });
 
-const answerPanel = new WordPanel(game.answers, '#panel-answers > ul');
+const answerPanel = new WordPanel(ANSWERS, '#panel-answers > ul');
 
 // Add a new feature? Slap it in here!
 const startNewGame = (seedWord) => {
     blitz.stop();
     setMode('standard')
-    game = new Game(LEGAL_ANSWERS, LEGAL_GUESSES, seedWord);
+    game = new Game(seedWord);
     ranking = OPENER_RANKING;
     bestGuessPanel.render(ranking);
     clearPanel();
@@ -96,7 +95,7 @@ const standardSubmit = (word) => {
     });
 
     if (result.status === 'playing') {
-        ranking = rankGuesses(game.answerPool);
+        ranking = rankGuesses(game.analysis.answerPool);
         bestGuessPanel.render(ranking);
     }
 
@@ -117,7 +116,7 @@ const onRoundEnd = (result) => {
 
 const gameMenu = new GameMenu('#game-menu', {
     onSeed: (word) => {
-        if (!LEGAL_ANSWERS.includes(word)) return false;
+        if (!isAnswer(word)) return false;
         startNewGame(word);
         return true;
     },
